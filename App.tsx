@@ -1,12 +1,16 @@
 import {StyleSheet, View, Text} from 'react-native';
+import { NavigationContainer} from '@react-navigation/native';
+import { Provider } from 'react-redux';
+import store from './src/Redux/Store';
+import StackScreen from './src/Navigation/StackNavigation';
 
 const App = () => {
   return(
-    <View style={styles.container}>
-      <Text selectable>
-        New App
-      </Text>
-    </View>
+    <Provider store={store}>
+      <NavigationContainer>
+        <StackScreen/>
+      </NavigationContainer>
+    </Provider>
   )
 };
 

@@ -8,12 +8,12 @@ import {fetchData} from '../Redux/Slice';
 const TaskScreen = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
-  const {list, loading, error} = useSelector((state)=>state.data);
+  const {taskList} = useSelector(state =>state.data);
 
   useEffect(()=>{
         dispatch(fetchData());
     },[]);
-    // console.log(list);
+    console.log(taskList);
   const tap = (id) => navigation.navigate('Task', {id});
   const tap2 = () => navigation.navigate('New Task');
 
@@ -24,15 +24,13 @@ const TaskScreen = () => {
         <FontAwesomeFreeSolid name="plus" size={16} color="#007AFF" />
         <Text style={styles.addButtonText}>Add Task</Text>
       </Pressable>
-      <FlatList
-        data={list.todos}
+      <FlatList style = {styles.container}
+        data={taskList.todos}
             keyExtractor={(item)=>item.id.toString()}
             renderItem={({item})=>(
                 <Pressable onPress={()=>tap(item.id)}>
-                <View>
-                  <Text>{item.id}</Text>
+                <View style={styles.list}>
                   <Text>{item.todo}</Text>
-                  <Text>{item.userId}</Text>
                 </View>
                 </Pressable>
             )}
@@ -42,15 +40,22 @@ const TaskScreen = () => {
 }
 
 const styles = StyleSheet.create({
+  list:{
+    height: 50,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 10,
+  },
   addButton: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 12,
   },
   addButtonText: {
-    marginLeft: 8,
+    marginBottom: 8,
     color: '#007AFF',
   },
+
 });
 
 export default TaskScreen;

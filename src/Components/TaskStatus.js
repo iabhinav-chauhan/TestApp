@@ -4,12 +4,11 @@ import { useSelector } from 'react-redux';
 
 const Completed = () => {
     
-    const {list} = useSelector(state => state.data);
-    console.log(list)
+    const taskList = useSelector(state => state.data.taskList);
 
-    const total = list.todos.length;
-    const isCompleted = list.todos.filter(todo => todo.completed).length;
-    const isNotCompleted = list.todos.filter(todo => !todo.completed).length;
+    const total = taskList.length;
+    const isCompleted = taskList.filter(todo => todo.completed).length;
+    const isNotCompleted = total - isCompleted;
     //   const CompleteCount = selectTodos.filter((todos)=> todos.completed ===true).length;
     //   const IncompleCount = selectTodos.filter((todos)=> todos.completed=== false).length;
 

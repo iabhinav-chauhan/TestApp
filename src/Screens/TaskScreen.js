@@ -13,49 +13,73 @@ const TaskScreen = () => {
   useEffect(()=>{
         dispatch(fetchData());
     },[]);
-    console.log(taskList);
+    
   const tap = (id) => navigation.navigate('Task', {id});
   const tap2 = () => navigation.navigate('New Task');
 
   return (
     
-    <View>
-      <Pressable onPress={tap2} style={styles.addButton} >
-        <FontAwesomeFreeSolid name="plus" size={16} color="#007AFF" />
+    <View style={styles.container}>
+      <Pressable onPress={tap2} style={styles.addButton}>
+        <FontAwesomeFreeSolid name="plus" size={14} color="#fff" />
         <Text style={styles.addButtonText}>Add Task</Text>
       </Pressable>
-      <FlatList style = {styles.container}
-        data={taskList.todos}
-            keyExtractor={(item)=>item.id.toString()}
-            renderItem={({item})=>(
-                <Pressable onPress={()=>tap(item.id)}>
-                <View style={styles.list}>
-                  <Text>{item.todo}</Text>
-                </View>
-                </Pressable>
-            )}
+      <FlatList
+        data={taskList}
+        keyExtractor={(item) => item.id.toString()}
+       
+        renderItem={({item}) => (
+          <Pressable onPress={() => tap(item.id)} style={styles.card}>
+            <Text style={[styles.taskText, item.completed && styles.taskDone]}>
+              {item.todo}
+            </Text>
+          </Pressable>
+        )}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  list:{
-    height: 50,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    padding: 10,
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
   },
   addButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 12,
+    alignSelf: 'flex-end',
+    margin: 16,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    backgroundColor: '#0d0d0d',
+    borderRadius: 20,
   },
   addButtonText: {
-    marginBottom: 8,
-    color: '#007AFF',
+    marginLeft: 8,
+    color: '#fff',
+    fontWeight: '600',
   },
-
+  
+  card: {
+    backgroundColor: '#fff',
+    padding: 14,
+    marginBottom: 10,
+    borderRadius: 10,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    shadowOffset: {width: 0, height: 2},
+  },
+  taskText: {
+    fontSize: 15,
+    color: '#333',
+  },
+  taskDone: {
+    color: '#999',
+    textDecorationLine: 'line-through',
+  },
 });
 
 export default TaskScreen;

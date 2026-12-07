@@ -1,79 +1,85 @@
 import {createSlice, createAsyncThunk} from '@reduxjs/toolkit'
 import { getData , getTask, createTask, updateTask, deleteTask, getProfile} from '../Services/api'
 
+
+//Read Data
 export const fetchData = createAsyncThunk(
     'todos/fetchData',
     async(_,{rejectWithValue})=>{
         try {
             const dataResponse = await getData();
-            console.log(dataResponse)
             if(dataResponse.ok){
-                return dataResponse.data;
+                return dataResponse.data.todos;
             }else{
                 return rejectWithValue(dataResponse.problem);
             }
             
         } catch (error) {
-            console.log(error)
+            console.log(error.message)
         }
     },
 );
 
+//Read a task
 export const fetchTask = createAsyncThunk(
     'task/fetchTask',
-    async(_,{rejectWithValue})=>{
-        const taskResponse = await getTask();
+    async(id,{rejectWithValue})=>{
+        const taskResponse = await getTask({id});
         if(taskResponse.ok){
-            return taskResponse.api;
+            return taskResponse.data;
         }else{
             return rejectWithValue(taskResponse.problem);
         }
     },
 );
 
+//create Task
 export const postTask = createAsyncThunk(
     'createTask/postTask',
-    async(_,{rejectWithValue})=>{
-        const createTaskResponse = await createTask();
+    async(newTask,{rejectWithValue})=>{
+        const createTaskResponse = await createTask(newTask);
         if(createTaskResponse.ok){
-            return createTaskResponse.api;
+            return createTaskResponse.data;
         }else{
             return rejectWithValue(createTaskResponse.problem);
         }
     },
 );
 
+//Update task
 export const putTask = createAsyncThunk(
     'updateTask/putTask',
-    async (_,{rejectWithValue})=>{
-        const updateTaskResponse = await updateTask();
+    async ({id, ...changes},{rejectWithValue})=>{
+        const updateTaskResponse = await updateTask({id, ...changes});
         if(updateTaskResponse.ok){
-            return updateTaskResponse.api;
+            return updateTaskResponse.data;
         }else{
             return rejectWithValue(updateTaskResponse.problem);
         }
     },
 );
 
+
+//remove task
 export const removeTask = createAsyncThunk(
     'remove/removeTask',
-    async(_,{rejectWithValue})=>{
-        const deleteTaskResponse = await deleteTask();
+    async(id,{rejectWithValue})=>{
+        const deleteTaskResponse = await deleteTask({id});
         if(deleteTaskResponse.ok){
-            return deleteTaskResponse.api;
+            return deleteTaskResponse.data;
         }else{
             return rejectWithValue(deleteTaskResponse.problem);
         }
     },
 );
 
+// get profile
 export const fetchProfile = createAsyncThunk(
     'profile/fetchProfile',
     async(_,{rejectWithValue})=>{
         const fetchProfileResponse = await getProfile();
-        console.log(getProfile)
         if (fetchProfileResponse.ok){
-            return fetchProfileResponse.api;
+            return fetchProfileResponse.data;
         }else{
             return rejectWithValue(fetchProfileResponse.problem);
         }
@@ -84,6 +90,7 @@ const initialState = {
    taskList:[],
    taskListLoading:false,
    taskListError:null,
+   selectedTask:null,
    profileData:{},
    profileLoading:false,
    profileError:null
@@ -92,7 +99,12 @@ const initialState = {
 const dataSlice = createSlice({
     name: 'data',
     initialState,
-    reducers:{},
+    reducers:{
+        toggleCompleted: (state, action)=>{
+            const task = state.taskList.find(t => t.id === action.payload);
+            if (task) task.completed = !task.completed;
+        },
+    },
     extraReducers: builder=>{
         //get all the data
         builder.addCase(fetchData.pending, (state)=>{
@@ -112,7 +124,7 @@ const dataSlice = createSlice({
             state.taskListError= null;
         }).addCase(fetchTask.fulfilled, (state,action)=>{
             state.taskListLoading=false;
-            state.taskList=action.payload;
+            state.selectedTask=action.payload;
         }).addCase(fetchTask.rejected, (state, action)=>{
             state.taskListLoading=false;
             state.taskListError=action.payload;
@@ -124,7 +136,7 @@ const dataSlice = createSlice({
             state.taskListError= null;
         }).addCase(postTask.fulfilled, (state,action)=>{
             state.taskListLoading=false;
-            state.taskList=action.payload;
+            state.taskList.push({ ...action.payload, id: Date.now()});
         }).addCase(postTask.rejected, (state, action)=>{
             state.taskListLoading=false;
             state.taskListError=action.payload;
@@ -136,12 +148,11 @@ const dataSlice = createSlice({
             state.taskListError= null;
         }).addCase(putTask.fulfilled, (state,action)=>{
             state.taskListLoading=false;
-            state.profileData=action.payload;
+            state.taskList=action.payload;
         }).addCase(putTask.rejected, (state, action)=>{
-            state.profileLoading=false;
+            state.taskListLoading=false;
             state.taskListError=action.payload;
         });
-
 
         //delete the task
         builder.addCase(removeTask.pending, (state)=>{
@@ -149,7 +160,7 @@ const dataSlice = createSlice({
             state.taskListError= null;
         }).addCase(removeTask.fulfilled, (state,action)=>{
             state.taskListLoading=false;
-            state.taskList=action.payload;
+            state.taskList=state.taskList.filter(t => t.id !== action.meta.arg)
         }).addCase(removeTask.rejected, (state, action)=>{
             state.taskListLoading=false;
             state.taskListError=action.payload;
@@ -169,4 +180,5 @@ const dataSlice = createSlice({
     },
 });
 
+export const {toggleCompleted} = dataSlice.actions;
 export default dataSlice.reducer;

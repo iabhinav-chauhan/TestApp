@@ -1,31 +1,26 @@
 import {View, Text} from 'react-native'
 import { fetchProfile } from '../Redux/Slice';
-import { useState, useEffect } from 'react';
-import { useRoute } from '@react-navigation/native';
-import Completed from '../Components/Completed';
+import { useEffect } from 'react';
+import Completed from '../Components/TaskStatus';
 import { useDispatch, useSelector } from 'react-redux';
 const ProfileScreen = () => {
   const dispatch = useDispatch();
-  const route = useRoute();
-  const {id}=route.params;
-  const {fetchProfile} = useSelector(state=>state.data);
-  const cachedProfile = fetchProfile?.find(t=>t.id===id);
 
-  const[profile, setProfile] = useState(cachedProfile);
+  const {profileData} = useSelector(state=>state.data);
 
   useEffect(()=>{
     dispatch(fetchProfile());
-  },[id]);
+  },[dispatch]);
 
 
   return (
     <View style={{ flex: 1,  alignItems:'center' }}>
-      <Text>{profile.firstName}</Text>
-      <Text>{profile.lastName}</Text>
-      <Text>@{profile.username}</Text>
+      <Text>{profileData.firstName}</Text>
+      <Text>{profileData.lastName}</Text>
+      <Text>@{profileData.username}</Text>
       <Completed/>
-      <Text>{profile.email}</Text>
-      <Text>{profile.phone}</Text>
+      <Text>{profileData.email}</Text>
+      <Text>{profileData.phone}</Text>
     </View>
   );
 }

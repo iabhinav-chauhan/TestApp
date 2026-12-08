@@ -1,4 +1,4 @@
-import {View, Text, Button} from 'react-native'
+import {View, Text, Button, StyleSheet} from 'react-native'
 import { useDispatch, useSelector } from 'react-redux';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { useEffect } from 'react';
@@ -26,19 +26,73 @@ const TaskDetailScreen = () => {
     navigation.goBack();
   }
 
+  if (!cachedTask) return null;
+
   return (
-    <View style={{ flex: 1}}>
-      <Text>{cachedTask.todo}</Text>
-      <Text>Task id {cachedTask.id}</Text>
-      <Text>Owner(user id){cachedTask.userId}</Text>
-      <Text>Status {cachedTask.completed ? 'Completed': 'Pending'}</Text>
-      <Button
-        title={cachedTask.completed ? 'Mark as Pending' : 'Mark as Completed'}
-        onPress={()=>taskStatus()}
-      />
-      <Button title="Delete"  onPress={()=>clearTask()} />
+    <View style={styles.container}>
+      <Text style={styles.todos}>{cachedTask.todo}</Text>
+      
+      <View>
+        <View style={styles.row}>
+          <Text style={styles.text}>Task id </Text>
+          <Text style={styles.text}>{cachedTask.id}</Text>
+        </View>
+
+        <View style={styles.row}>
+          <Text style={styles.text}>Owner(user id)</Text>
+          <Text style= {styles.text}>{cachedTask.userId}</Text>
+        </View>
+
+        <View style={styles.row}>
+          <Text style={styles.text}>Status </Text>
+          <Text style={styles.text}>{cachedTask.completed ? 'Completed': 'Not Completed'}</Text>
+        </View>
+      </View>
+      <View style={styles.buttonContainer}>
+        <View style={styles.button}>
+          <Button
+            title={cachedTask.completed ? 'Mark as Pending' : 'Mark as Completed'}
+            
+            onPress={()=>taskStatus()}
+          />
+        </View>
+
+        <View style={styles.button}>
+          <Button title="Delete" onPress={()=>clearTask()} />
+        </View>
+      </View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container:{
+    flex: 1,
+    backgroundColor: '#ffffff',
+  },
+  todos:{
+    fontWeight: 'bold',
+    fontSize: 30,
+  },
+  text:{
+    color: '#999',
+    fontSize: 15,
+    margin: 12,
+  },
+  row: {
+    flexDirection:'row',
+    justifyContent:'space-between',
+    borderBottomWidth: 1,
+    borderBottomColor: '#999',
+  },
+  buttonContainer:{
+    padding: 16,
+  },
+  button:{
+    marginVertical: 6,
+    borderRadius: 10,
+  }
+
+})
 
 export default TaskDetailScreen;

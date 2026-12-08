@@ -1,4 +1,4 @@
-import {View, Text} from 'react-native'
+import {View, Text, StyleSheet} from 'react-native'
 import { fetchProfile } from '../Redux/Slice';
 import { useEffect } from 'react';
 import Completed from '../Components/TaskStatus';
@@ -14,15 +14,74 @@ const ProfileScreen = () => {
 
 
   return (
-    <View style={{ flex: 1,  alignItems:'center' }}>
-      <Text>{profileData.firstName}</Text>
-      <Text>{profileData.lastName}</Text>
-      <Text>@{profileData.username}</Text>
+    <View style={styles.container}>
+      <View style={styles.card}>
+        <View style={styles.cardUser}>
+          <Text style={styles.name}>{profileData.firstName}</Text>
+          <Text style={styles.name}>{profileData.lastName}</Text>
+        </View>
+          <Text style={styles.username}>@{profileData.username}</Text>
+      </View>
       <Completed/>
-      <Text>{profileData.email}</Text>
-      <Text>{profileData.phone}</Text>
+      <View>
+        <View style={styles.contact}>
+          <Text style={styles.text}>Email </Text>
+          <Text style={styles.textdata}>{profileData.email}</Text>
+        </View>
+        <View style={styles.contact}>
+          <Text style={styles.text}>Phone</Text>
+          <Text style={styles.textdata}>{profileData.phone}</Text>
+        </View>
+      </View>
     </View>
   );
 }
 
+const styles = StyleSheet.create({
+  container:{
+    flex: 1,  
+    alignItems:'center',
+    backgroundColor: '#ffffff',
+  },
+  card:{
+    margin: 15,
+    padding:12,
+    alignItems: 'center',
+    backgroundColor: '#b2d4d2',
+    borderRadius: 20,
+    paddingHorizontal: 150,
+    paddingVertical:50
+  },
+  cardUser:{
+    marginTop: 15,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  name:{
+    fontWeight: 'bold',
+    fontSize: 20,
+  },
+  username:{
+    fontWeight: 'bold',
+    fontSize: 15,
+  },
+  contact:{
+    width:'100%',
+    marginTop: 15,
+    flexDirection:'row',
+    justifyContent:'space-between',
+    borderBottomWidth: 1,
+    borderBottomColor: '#999',
+  },
+  text:{
+    fontSize:15,
+    margin: 12
+  },
+  textdata:{
+    fontWeight: 'bold',
+    fontSize:15,
+    margin: 12
+  }
+
+})
 export default ProfileScreen;

@@ -1,4 +1,4 @@
-import {View, TextInput, Button, Text} from 'react-native'
+import {View, TextInput, Button, Text, StyleSheet} from 'react-native'
 import { useState } from 'react';
 import { postTask } from '../Redux/Slice';
 import { useDispatch } from 'react-redux';
@@ -15,20 +15,51 @@ const AddTaskScreen = () => {
   };
 
   return (
-    <View >
-      <Text >Add Task</Text>
+    <View style={styles.container}>
+      <Text style={styles.text}>Task</Text>
+
       <TextInput
+          style={styles.textInput}
           onChangeText={setText}
           placeholder='What needs to be done?'
           value={text}
       />
-      <Button
-        title={completed ? 'Mark as Pending' : 'Mark as Completed'}
-        onPress={()=>setCompleted(!completed)}
-      />
-      <Button title="Save Task" onPress={saveTask}/>
+
+      <View style={styles.buttonContainer}>
+        <View style={styles.button}>
+          <Button
+            title={completed ? 'Mark as Pending' : 'Mark as Completed'}
+            onPress={()=>setCompleted(!completed)}
+          />
+        </View>
+        <View style={styles.button}>
+          <Button title="Save Task" onPress={saveTask}/>
+        </View>
+      </View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  text:{
+    margin: 5,
+    fontSize: 25,
+    fontWeight: 'bold',
+  },
+  textInput:{
+    height: 100,
+    margin: 10,
+    borderWidth: 1,
+    padding: 15,
+    borderRadius: 10,
+  },
+  buttonContainer:{
+    padding: 15,
+  },
+  button:{
+    marginVertical: 5,
+    borderRadius: 10,
+  }
+})
 
 export default AddTaskScreen;

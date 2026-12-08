@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, Pressable,FlatList } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid/static';
 import { useDispatch, useSelector } from 'react-redux';
-import {fetchData} from '../Redux/Slice';
+import {fetchData, toggleCompleted} from '../Redux/Slice';
 
 const TaskScreen = () => {
   const navigation = useNavigation();
@@ -20,22 +20,27 @@ const TaskScreen = () => {
   return (
     
     <View style={styles.container}>
-      <Pressable onPress={tap2} style={styles.addButton}>
-        <FontAwesomeFreeSolid name="plus" size={14} color="#fff" />
-        <Text style={styles.addButtonText}>Add Task</Text>
-      </Pressable>
+      
       <FlatList
         data={taskList}
         keyExtractor={(item) => item.id.toString()}
        
         renderItem={({item}) => (
-          <Pressable onPress={() => tap(item.id)} style={styles.card}>
+          <Pressable onPress={() => tap(item.id)} style={[styles.card, styles.row]}>
+            <Text
+              style={styles.checkbox}
+              onPress={() => dispatch(toggleCompleted(item.id))}>
+              {item.completed ? '☑' : '☐'}
+            </Text>
             <Text style={[styles.taskText, item.completed && styles.taskDone]}>
               {item.todo}
             </Text>
           </Pressable>
         )}
       />
+      <Pressable onPress={tap2} style={styles.addButton}>
+        <FontAwesomeFreeSolid name="plus" size={14} color="#fff" />
+      </Pressable>
     </View>
   );
 }
@@ -43,42 +48,44 @@ const TaskScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#ffffff',
   },
   addButton: {
-    flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-end',
-    margin: 16,
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    backgroundColor: '#0d0d0d',
-    borderRadius: 20,
-  },
-  addButtonText: {
-    marginLeft: 8,
-    color: '#fff',
-    fontWeight: '600',
-  },
-  
+    margin: 15,
+    paddingVertical: 15,
+    backgroundColor: '#2377d7',
+    borderRadius: 30,
+    position: 'absolute',
+    width: 50,
+    height: 50,
+    bottom: 20,
+  },  
   card: {
-    backgroundColor: '#fff',
-    padding: 14,
+    backgroundColor: '#ffffff',
+    padding: 15,
     marginBottom: 10,
     borderRadius: 10,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    shadowOffset: {width: 0, height: 2},
+    elevation: 5,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  checkbox: {
+    fontSize: 20,
+    marginRight: 10,
   },
   taskText: {
+    flex: 1,
     fontSize: 15,
     color: '#333',
   },
   taskDone: {
     color: '#999',
     textDecorationLine: 'line-through',
+    fontSize: 15,
   },
 });
 

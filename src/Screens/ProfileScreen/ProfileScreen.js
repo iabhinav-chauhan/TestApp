@@ -1,7 +1,7 @@
 import {View, Text, StyleSheet} from 'react-native'
-import { fetchProfile } from '../Redux/Slice';
+import { fetchProfile } from '../../Redux/Slice';
 import { useEffect } from 'react';
-import Completed from '../Components/TaskStatus';
+import Completed from '../../Components/TaskStatus';
 import { useDispatch, useSelector } from 'react-redux';
 const ProfileScreen = () => {
   const dispatch = useDispatch();
@@ -23,7 +23,7 @@ const ProfileScreen = () => {
           <Text style={styles.username}>@{profileData.username}</Text>
       </View>
       <Completed/>
-      <View>
+      <View style={styles.contactParent}>
         <View style={styles.contact}>
           <Text style={styles.text}>Email </Text>
           <Text style={styles.textdata}>{profileData.email}</Text>
@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     margin: 15,
     padding:12,
     alignItems: 'center',
-    backgroundColor: '#b2d4d2',
+    backgroundColor: '#c6dcd3',
     borderRadius: 20,
     paddingHorizontal: 150,
     paddingVertical:50
@@ -64,6 +64,9 @@ const styles = StyleSheet.create({
   username:{
     fontWeight: 'bold',
     fontSize: 15,
+  },
+  contactParent:{
+    padding:20
   },
   contact:{
     width:'100%',

@@ -1,12 +1,13 @@
 import {create} from 'apisauce';
+import api_url from '../Constants/api_url'
 
 const api = create({
-    baseURL: 'https://dummyjson.com/'
+    baseURL: api_url.BASE_URL
 })
 
-export const getData = () => api.get('todos?limit=10&skip=0');
-export const getTask = ({id}) => api.get(`todos/${id}`);
-export const createTask = ({ todo,completed,userId }) => api.post('todos/add', {todo,completed,userId})
-export const updateTask = ({id}) => api.put(`todos/${id}`, { "completed": true });
-export const deleteTask = ({id}) => api.delete(`todos/${id}`);
-export const getProfile = () => api.get('users/1');
+export const getData = () => api.get(api_url.GET_TASK_LIST);
+export const getTask = ({id}) => api.get(api_url.GET_TASK_DETAIL(id));
+export const createTask = ({ todo,completed,userId }) => api.post(api_url.CREATE_TASK, {todo,completed,userId})
+export const updateTask = ({id}) => api.put(api_url.UPDATE_TASK, { "completed": true });
+export const deleteTask = ({id}) => api.delete(api_url.DELETE_TASK(id));
+export const getProfile = () => api.get(api_url.GET_USER_PROFILE);

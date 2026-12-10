@@ -1,7 +1,7 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import TabScreen from "./TabNavigation";
-import AddTaskScreen from "../Screens/AddTaskScreen"
-import TaskDetailScreen from "../Screens/TaskDetailScreen"
+import Screen from '../Screens'
+import routes from './routes'
 const Stack = createNativeStackNavigator();
 
 const StackScreen = () =>{
@@ -9,8 +9,8 @@ const StackScreen = () =>{
     return (
         <Stack.Navigator>
             <Stack.Screen name="Home Tab" component={TabScreen} options={{headerShown: false}}/>
-            <Stack.Screen name="New Task" component={AddTaskScreen}/>
-            <Stack.Screen name="Task" component={TaskDetailScreen}/>
+            <Stack.Screen name={routes.ADDTASK} component={Screen.AddTaskScreen}/>
+            <Stack.Screen name={routes.TASK} component={Screen.TaskDetailScreen}/>
         </Stack.Navigator>
     );
 }

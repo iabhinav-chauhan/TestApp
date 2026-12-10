@@ -1,8 +1,10 @@
-import {View, Text, Button, StyleSheet} from 'react-native'
+import {View, Text, StyleSheet} from 'react-native'
 import { useDispatch, useSelector } from 'react-redux';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { useEffect } from 'react';
-import { fetchTask, removeTask, toggleCompleted} from '../Redux/Slice';
+import { fetchTask, removeTask, toggleCompleted} from '../../Redux/Slice';
+import AppButton from '../../Components/AppButton';
+
 const TaskDetailScreen = () => {
   const route = useRoute();
   const dispatch = useDispatch();
@@ -35,22 +37,22 @@ const TaskDetailScreen = () => {
       <View>
         <View style={styles.row}>
           <Text style={styles.text}>Task id </Text>
-          <Text style={styles.text}>{cachedTask.id}</Text>
+          <Text style={styles.textData}>{cachedTask.id}</Text>
         </View>
 
         <View style={styles.row}>
           <Text style={styles.text}>Owner(user id)</Text>
-          <Text style= {styles.text}>{cachedTask.userId}</Text>
+          <Text style= {styles.textData}>{cachedTask.userId}</Text>
         </View>
 
         <View style={styles.row}>
           <Text style={styles.text}>Status </Text>
-          <Text style={styles.text}>{cachedTask.completed ? 'Completed': 'Not Completed'}</Text>
+          <Text style={styles.textData}>{cachedTask.completed ? 'Completed': 'Not Completed'}</Text>
         </View>
       </View>
       <View style={styles.buttonContainer}>
         <View style={styles.button}>
-          <Button
+          <AppButton
             title={cachedTask.completed ? 'Mark as Pending' : 'Mark as Completed'}
             
             onPress={()=>taskStatus()}
@@ -58,7 +60,7 @@ const TaskDetailScreen = () => {
         </View>
 
         <View style={styles.button}>
-          <Button title="Delete" onPress={()=>clearTask()} />
+          <AppButton title="Delete" onPress={()=>clearTask()} />
         </View>
       </View>
     </View>
@@ -69,6 +71,7 @@ const styles = StyleSheet.create({
   container:{
     flex: 1,
     backgroundColor: '#ffffff',
+    padding: 10
   },
   todos:{
     fontWeight: 'bold',
@@ -77,7 +80,12 @@ const styles = StyleSheet.create({
   text:{
     color: '#999',
     fontSize: 15,
-    margin: 12,
+    margin: 10,
+  },
+  textData:{
+    fontWeight: 'bold',
+    fontSize: 15,
+    margin: 10
   },
   row: {
     flexDirection:'row',
@@ -86,7 +94,8 @@ const styles = StyleSheet.create({
     borderBottomColor: '#999',
   },
   buttonContainer:{
-    padding: 16,
+    padding: 15,
+    marginTop: 'auto'
   },
   button:{
     marginVertical: 6,

@@ -3,19 +3,25 @@ import { StyleSheet, Text, View, Pressable,FlatList } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { FontAwesomeFreeSolid } from '@react-native-vector-icons/fontawesome-free-solid/static';
 import { useDispatch, useSelector } from 'react-redux';
-import {fetchData, toggleCompleted} from '../Redux/Slice';
+import {fetchData, toggleCompleted, removeTask} from '../../Redux/Slice';
+import AppText from '../../Components/AppText/index';
+import routes from '../../Navigation/routes';
 
 const TaskScreen = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const {taskList} = useSelector(state =>state.data);
 
+  const clearTask = (id) => {
+    dispatch(removeTask(id));
+  };
+
   useEffect(()=>{
         dispatch(fetchData());
     },[]);
     
-  const tap = (id) => navigation.navigate('Task', {id});
-  const tap2 = () => navigation.navigate('New Task');
+  const tap = (id) => navigation.navigate(routes.TASK, {id});
+  const tap2 = () => navigation.navigate(routes.ADDTASK);
 
   return (
     
@@ -27,14 +33,23 @@ const TaskScreen = () => {
        
         renderItem={({item}) => (
           <Pressable onPress={() => tap(item.id)} style={[styles.card, styles.row]}>
-            <Text
+            <Pressable
               style={styles.checkbox}
               onPress={() => dispatch(toggleCompleted(item.id))}>
-              {item.completed ? '☑' : '☐'}
-            </Text>
-            <Text style={[styles.taskText, item.completed && styles.taskDone]}>
+              <FontAwesomeFreeSolid
+                name={item.completed ? 'square-check' : 'square'}
+                size={20}
+                color={item.completed ? '#0e6f01': '#999'}
+              />
+            </Pressable>
+            <AppText textStyle={item?.completed && styles.taskDone}>
               {item.todo}
-            </Text>
+            </AppText>
+            <Pressable
+              style={styles.deleteButton}
+              onPress={() => clearTask(item.id)}>
+              <FontAwesomeFreeSolid name="trash-can" size={15} color="#999" />
+            </Pressable>
           </Pressable>
         )}
       />
@@ -49,13 +64,14 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#ffffff',
+    padding:10,
   },
   addButton: {
     alignItems: 'center',
     alignSelf: 'flex-end',
     margin: 15,
     paddingVertical: 15,
-    backgroundColor: '#2377d7',
+    backgroundColor: '#0e6f01',
     borderRadius: 30,
     position: 'absolute',
     width: 50,
@@ -63,29 +79,29 @@ const styles = StyleSheet.create({
     bottom: 20,
   },  
   card: {
-    backgroundColor: '#ffffff',
-    padding: 15,
-    marginBottom: 10,
-    borderRadius: 10,
-    elevation: 5,
+    width:'100%',
+    marginTop: 15,
+    flexDirection:'row',
+    justifyContent:'space-between',
+    padding: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#999',
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   checkbox: {
-    fontSize: 20,
     marginRight: 10,
+    
   },
-  taskText: {
-    flex: 1,
-    fontSize: 15,
-    color: '#333',
+  taskDone:{
+    color: "blue",
+    textDecorationLine: "line-through",
+    textDecorationStyle: "Solid"
   },
-  taskDone: {
-    color: '#999',
-    textDecorationLine: 'line-through',
-    fontSize: 15,
+  deleteButton: {
+    marginLeft: 10,
   },
 });
 

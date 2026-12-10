@@ -1,8 +1,9 @@
-import {View, TextInput, Button, Text, StyleSheet} from 'react-native'
+import {View, TextInput, Text, StyleSheet} from 'react-native'
 import { useState } from 'react';
-import { postTask } from '../Redux/Slice';
+import { postTask } from '../../Redux/Slice';
 import { useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
+import AppButton from '../../Components/AppButton';
 
 const AddTaskScreen = () => {
   const navigation = useNavigation();
@@ -27,13 +28,13 @@ const AddTaskScreen = () => {
 
       <View style={styles.buttonContainer}>
         <View style={styles.button}>
-          <Button
+          <AppButton
             title={completed ? 'Mark as Pending' : 'Mark as Completed'}
             onPress={()=>setCompleted(!completed)}
           />
         </View>
         <View style={styles.button}>
-          <Button title="Save Task" onPress={saveTask}/>
+          <AppButton title="Save Task" onPress={saveTask}/>
         </View>
       </View>
     </View>

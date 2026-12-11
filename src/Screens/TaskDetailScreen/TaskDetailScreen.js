@@ -1,9 +1,11 @@
-import {View, Text, StyleSheet} from 'react-native'
+import {View, Text} from 'react-native'
 import { useDispatch, useSelector } from 'react-redux';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { useEffect } from 'react';
+
 import { fetchTask, removeTask, toggleCompleted} from '../../Redux/Slice';
-import AppButton from '../../Components/AppButton';
+import AppButton from '../../Components/AppButton/AppButton';
+import styles from './style';
 
 const TaskDetailScreen = () => {
   const route = useRoute();
@@ -66,42 +68,5 @@ const TaskDetailScreen = () => {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container:{
-    flex: 1,
-    backgroundColor: '#ffffff',
-    padding: 10
-  },
-  todos:{
-    fontWeight: 'bold',
-    fontSize: 30,
-  },
-  text:{
-    color: '#999',
-    fontSize: 15,
-    margin: 10,
-  },
-  textData:{
-    fontWeight: 'bold',
-    fontSize: 15,
-    margin: 10
-  },
-  row: {
-    flexDirection:'row',
-    justifyContent:'space-between',
-    borderBottomWidth: 1,
-    borderBottomColor: '#999',
-  },
-  buttonContainer:{
-    padding: 15,
-    marginTop: 'auto'
-  },
-  button:{
-    marginVertical: 6,
-    borderRadius: 10,
-  }
-
-})
 
 export default TaskDetailScreen;

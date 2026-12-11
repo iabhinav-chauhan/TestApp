@@ -1,5 +1,6 @@
-import {Text, StyleSheet} from 'react-native';
+import {Text} from 'react-native';
 
+import styles from './style';
 
 const AppText = ({ children, textStyle }) => {
   return (
@@ -9,13 +10,6 @@ const AppText = ({ children, textStyle }) => {
   );
 };
 
-const styles= StyleSheet.create({
-    taskText:{
-       flex: 1,
-       fontSize: 15,
-       color: '#2b2b2b',
-    }
 
-})
 
 export default AppText;

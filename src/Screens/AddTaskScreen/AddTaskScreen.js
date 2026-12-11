@@ -1,9 +1,11 @@
-import {View, TextInput, Text, StyleSheet} from 'react-native'
+import {View, TextInput, Text} from 'react-native'
 import { useState } from 'react';
-import { postTask } from '../../Redux/Slice';
 import { useDispatch } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
-import AppButton from '../../Components/AppButton';
+
+import AppButton from '../../Components/AppButton/AppButton';
+import { postTask } from '../../Redux/Slice';
+import styles from './style';
 
 const AddTaskScreen = () => {
   const navigation = useNavigation();
@@ -33,6 +35,7 @@ const AddTaskScreen = () => {
             onPress={()=>setCompleted(!completed)}
           />
         </View>
+        
         <View style={styles.button}>
           <AppButton title="Save Task" onPress={saveTask}/>
         </View>
@@ -40,27 +43,5 @@ const AddTaskScreen = () => {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  text:{
-    margin: 5,
-    fontSize: 25,
-    fontWeight: 'bold',
-  },
-  textInput:{
-    height: 100,
-    margin: 10,
-    borderWidth: 1,
-    padding: 15,
-    borderRadius: 10,
-  },
-  buttonContainer:{
-    padding: 15,
-  },
-  button:{
-    marginVertical: 5,
-    borderRadius: 10,
-  }
-})
 
 export default AddTaskScreen;

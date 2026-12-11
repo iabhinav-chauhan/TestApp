@@ -3,5 +3,6 @@ export default Object.freeze({
     COMPLETE: 'CompleteScreen',
     PROFILE: 'ProfileScreen',
     TASK: 'TaskDetail',
-    ADDTASK: 'Add Task'
+    ADDTASK: 'Add Task',
+    HOMETAB: 'Home Tab'
 })

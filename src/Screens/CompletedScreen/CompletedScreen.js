@@ -1,8 +1,11 @@
-import {View, Text, FlatList, StyleSheet, Pressable} from 'react-native';
+import {View, Text, FlatList, Pressable} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
 import {FontAwesomeFreeSolid} from '@react-native-vector-icons/fontawesome-free-solid/static';
+
 import {toggleCompleted, removeTask} from '../../Redux/Slice';
 import AppText from '../../Components/AppText';
+import colors from '../../Constants/customColor';
+import styles from './style';
 
 const CompletedScreen = () => {
   const dispatch = useDispatch();
@@ -28,12 +31,13 @@ const CompletedScreen = () => {
               <FontAwesomeFreeSolid
                 name={item.completed ? 'square-check' : 'square'}
                 size={20}
-                color={item.completed ? '#0e6f01' : '#999'}
+                color={item.completed ? colors.green : colors.tintgrey}
               />
             </Pressable>
             <AppText >{item.todo}</AppText>
+
             <Pressable onPress={()=>clearTask(item.id)}>
-              <FontAwesomeFreeSolid name="trash-can" size={15} color="#999" />
+              <FontAwesomeFreeSolid name="trash-can" size={15} color={colors.tintgrey} />
             </Pressable>
           </View>
         )}
@@ -41,30 +45,5 @@ const CompletedScreen = () => {
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#ffffff',
-    padding: 10,
-  },
-  list: {
-    flex: 1,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 15,
-    padding: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#999',
-  },
-  checkbox: {
-    marginRight: 10,
-  },
-  todos: {
-    flex: 1,
-  },
-});
 
 export default CompletedScreen;
